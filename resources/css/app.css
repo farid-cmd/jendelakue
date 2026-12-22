@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Young Serif", Georgia, serif;
+    --font-script: "Mr Dafoe", cursive;
+    --font-slab: "Zilla Slab", Georgia, serif;
+    --color-pandan: #3b2c26; /* cokelat: judul, tombol sekunder */
+    --color-kuning: #87cbd0; /* toska: aksen */
+    --color-mint: #ffebe0; /* krem: latar */
+    --color-aren: #3b2c26; /* cokelat: teks */
+}
+
+@layer base {
+    body {
+        @apply overflow-x-clip bg-mint text-aren font-sans antialiased;
+    }
+    h2 {
+        @apply font-display text-2xl mb-4;
+    }
+    label {
+        @apply block text-sm font-semibold;
+    }
+    input:not([type="checkbox"]) {
+        @apply mt-1 mb-4 block w-full rounded-lg border border-pandan/25 bg-white px-3 py-2.5 text-base font-normal focus:border-pandan focus:outline-2 focus:outline-kuning;
+    }
+    input[type="checkbox"] {
+        @apply mr-2 accent-pandan;
+    }
+    button,
+    .btn {
+        @apply inline-block cursor-pointer rounded-lg border-2 border-kuning bg-kuning px-5 py-2.5 font-semibold text-aren hover:brightness-110 focus-visible:outline-3 focus-visible:outline-aren;
+    }
+    .btn {
+        @apply bg-white text-pandan;
+    }
+    main p a:not(.btn) {
+        @apply font-semibold text-pandan underline;
+    }
+}
+
+/* garis tegak seperti tenda toko */
+.garis {
+    background: linear-gradient(
+            90deg,
+            var(--color-kuning) 50%,
+            var(--color-mint) 50%
+        )
+        top left / 5rem 100%;
+}
