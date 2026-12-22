@@ -48,3 +48,40 @@
         )
         top left / 5rem 100%;
 }
+
+/* transisi halus antar halaman */
+@view-transition {
+    navigation: auto;
+}
+
+header nav {
+    view-transition-name: menu;
+}
+main {
+    view-transition-name: isi;
+}
+
+::view-transition-old(isi) {
+    animation: 0.2s ease both pudar-keluar;
+}
+::view-transition-new(isi) {
+    animation: 0.4s ease 0.1s both naik-masuk;
+}
+
+@keyframes pudar-keluar {
+    to {
+        opacity: 0;
+    }
+}
+@keyframes naik-masuk {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}
