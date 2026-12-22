@@ -7,8 +7,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Mr+Dafoe&family=Zilla+Slab:wght@700&family=Young+Serif&display=swap" rel="stylesheet">
     @vite('resources/css/app.css')
 </head>
-<body class="flex min-h-screen flex-col {{ auth()->guest() && View::hasSection('lebar') && ! request()->is('info') ? 'garis' : '' }}">
-    <header class="{{ auth()->guest() && View::hasSection('lebar') && ! request()->is('info') ? '' : 'bg-kuning' }}">
+@php
+    // Info selalu bergaris; Beranda bergaris saat belum login
+    $bergaris = request()->is('info') || (auth()->guest() && View::hasSection('lebar'));
+@endphp
+<body class="flex min-h-screen flex-col {{ $bergaris ? 'garis' : '' }}">
+    <header class="{{ $bergaris ? '' : 'bg-kuning' }}">
         <div class="mx-auto flex max-w-4xl flex-wrap items-baseline justify-between gap-3 px-5 py-5">
             <a href="/pesanan" class="invisible font-display text-3xl text-pandan">JendelaKue</a>
             <nav class="flex items-center gap-5 font-semibold">
